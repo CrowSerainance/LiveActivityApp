@@ -566,10 +566,11 @@ namespace LiveActivityApp
             }
 
             // VALIDATION: Check if scheduled time is in the past
-            if (dtpScheduleTime.Value < DateTime.Now)
+            var scheduleAt = GetScheduleDateTime();
+            if (scheduleAt < DateTime.Now)
             {
                 var result = MessageBox.Show(
-                    $"The scheduled time ({dtpScheduleTime.Value:g}) is in the past.\n\nDo you want to add it anyway?",
+                    $"The scheduled time ({scheduleAt:g}) is in the past.\n\nDo you want to add it anyway?",
                     "Past Schedule Time",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
@@ -602,7 +603,7 @@ namespace LiveActivityApp
 
             double delaySec = GetSelectedDelaySeconds();
 
-            var newEntry = new ScheduleEntry(dtpScheduleTime.Value, txtScheduleMessage.Text, selectedWindow, actions)
+            var newEntry = new ScheduleEntry(scheduleAt, txtScheduleMessage.Text, selectedWindow, actions)
             {
                 ActionDelaySeconds = delaySec
             };
@@ -763,10 +764,11 @@ namespace LiveActivityApp
             }
 
             // VALIDATION: Check if alarm time is in the past
-            if (dtpAlarmTime.Value < DateTime.Now)
+            var alarmAt = GetAlarmDateTime();
+            if (alarmAt < DateTime.Now)
             {
                 var result = MessageBox.Show(
-                    $"The alarm time ({dtpAlarmTime.Value:g}) is in the past.\n\nDo you want to add it anyway?",
+                    $"The alarm time ({alarmAt:g}) is in the past.\n\nDo you want to add it anyway?",
                     "Past Alarm Time",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
@@ -774,7 +776,7 @@ namespace LiveActivityApp
                 if (result != DialogResult.Yes) return;
             }
 
-            var newEntry = new AlarmEntry(dtpAlarmTime.Value, txtAlarmMessage.Text);
+            var newEntry = new AlarmEntry(alarmAt, txtAlarmMessage.Text);
 
             var alarmItem = new ListViewItem(newEntry.Message);
             alarmItem.SubItems.Add("Calculating...");
@@ -783,6 +785,12 @@ namespace LiveActivityApp
             lvAlarms.Items.Add(alarmItem);
             lblStatus.Text = $"Status: Added alarm for {newEntry.AlarmTime:g}.";
         }
+
+        private DateTime GetScheduleDateTime() =>
+            dtpScheduleDate.Value.Date + dtpScheduleTime.Value.TimeOfDay;
+
+        private DateTime GetAlarmDateTime() =>
+            dtpAlarmDate.Value.Date + dtpAlarmTime.Value.TimeOfDay;
 
         private void btnDeleteAlarm_Click(object sender, EventArgs e)
         {

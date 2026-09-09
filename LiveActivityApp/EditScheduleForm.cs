@@ -10,6 +10,7 @@ namespace LiveActivityApp
     {
         private readonly ScheduleEntry _entry;
 
+        private DateTimePicker dtpDate;
         private DateTimePicker dtpTime;
         private TextBox txtMessage;
         private ComboBox cbWindow;
@@ -35,15 +36,24 @@ namespace LiveActivityApp
             ClientSize = new Size(560, 290);
 
             // --- Controls ---
-            var lblTime = new Label { Text = "Time:", AutoSize = true, Left = 12, Top = 16 };
-            dtpTime = new DateTimePicker
+            var lblTime = new Label { Text = "Date / Time:", AutoSize = true, Left = 12, Top = 16 };
+            dtpDate = new DateTimePicker
             {
                 Left = 120,
                 Top = 12,
-                Width = 410,
-                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                Width = 150,
                 Format = DateTimePickerFormat.Custom,
-                CustomFormat = "yyyy-MM-dd HH:mm:ss",
+                CustomFormat = "yyyy-MM-dd",
+                ShowUpDown = false,
+                Value = _entry.ScheduledTime.Date
+            };
+            dtpTime = new DateTimePicker
+            {
+                Left = 280,
+                Top = 12,
+                Width = 120,
+                Format = DateTimePickerFormat.Custom,
+                CustomFormat = "HH:mm:ss",
                 ShowUpDown = true,
                 Value = _entry.ScheduledTime
             };
@@ -140,7 +150,7 @@ namespace LiveActivityApp
 
             Controls.AddRange(new Control[]
             {
-                lblTime, dtpTime,
+                lblTime, dtpDate, dtpTime,
                 lblMsg, txtMessage,
                 lblWin, cbWindow,
                 lblAction1, cbAction1,
@@ -152,7 +162,7 @@ namespace LiveActivityApp
 
         private void ApplyEdits()
         {
-            _entry.ScheduledTime = dtpTime.Value;
+            _entry.ScheduledTime = dtpDate.Value.Date + dtpTime.Value.TimeOfDay;
             _entry.Message = txtMessage.Text ?? string.Empty;
 
             if (cbWindow.SelectedItem is WindowInfo win)

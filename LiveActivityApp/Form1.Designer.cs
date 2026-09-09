@@ -40,6 +40,7 @@ namespace LiveActivityApp
             columnHeader2 = new ColumnHeader();
             columnHeader3 = new ColumnHeader();
             columnHeader6 = new ColumnHeader();
+            dtpScheduleDate = new DateTimePicker();
             dtpScheduleTime = new DateTimePicker();
             txtScheduleMessage = new TextBox();
             btnAddSchedule = new Button();
@@ -53,6 +54,7 @@ namespace LiveActivityApp
             label5 = new Label();
             txtAlarmMessage = new TextBox();
             label6 = new Label();
+            dtpAlarmDate = new DateTimePicker();
             dtpAlarmTime = new DateTimePicker();
             btnAddAlarm = new Button();
             btnDeleteAlarm = new Button();
@@ -162,16 +164,27 @@ namespace LiveActivityApp
             columnHeader6.Text = "Logged Commands";
             columnHeader6.Width = 100;
             // 
+            // dtpScheduleDate
+            // 
+            dtpScheduleDate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            dtpScheduleDate.CustomFormat = "yyyy-MM-dd";
+            dtpScheduleDate.Format = DateTimePickerFormat.Custom;
+            dtpScheduleDate.Location = new Point(540, 72);
+            dtpScheduleDate.Name = "dtpScheduleDate";
+            dtpScheduleDate.ShowUpDown = false;
+            dtpScheduleDate.Size = new Size(128, 23);
+            dtpScheduleDate.TabIndex = 13;
+            // 
             // dtpScheduleTime
             // 
             dtpScheduleTime.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            dtpScheduleTime.CustomFormat = "yyyy-MM-dd HH:mm:ss";
+            dtpScheduleTime.CustomFormat = "HH:mm:ss";
             dtpScheduleTime.Format = DateTimePickerFormat.Custom;
-            dtpScheduleTime.Location = new Point(540, 72);
+            dtpScheduleTime.Location = new Point(674, 72);
             dtpScheduleTime.Name = "dtpScheduleTime";
             dtpScheduleTime.ShowUpDown = true;
-            dtpScheduleTime.Size = new Size(220, 23);
-            dtpScheduleTime.TabIndex = 13;
+            dtpScheduleTime.Size = new Size(86, 23);
+            dtpScheduleTime.TabIndex = 14;
             // 
             // txtScheduleMessage
             // 
@@ -277,15 +290,25 @@ namespace LiveActivityApp
             label6.TabIndex = 24;
             label6.Text = "Alarm Time";
             // 
+            // dtpAlarmDate
+            // 
+            dtpAlarmDate.CustomFormat = "MM/dd/yyyy";
+            dtpAlarmDate.Format = DateTimePickerFormat.Custom;
+            dtpAlarmDate.Location = new Point(12, 218);
+            dtpAlarmDate.Name = "dtpAlarmDate";
+            dtpAlarmDate.ShowUpDown = false;
+            dtpAlarmDate.Size = new Size(128, 23);
+            dtpAlarmDate.TabIndex = 25;
+            // 
             // dtpAlarmTime
             // 
-            dtpAlarmTime.CustomFormat = "MM/dd/yyyy hh:mm:ss tt";
+            dtpAlarmTime.CustomFormat = "hh:mm:ss tt";
             dtpAlarmTime.Format = DateTimePickerFormat.Custom;
-            dtpAlarmTime.Location = new Point(12, 218);
+            dtpAlarmTime.Location = new Point(146, 218);
             dtpAlarmTime.Name = "dtpAlarmTime";
             dtpAlarmTime.ShowUpDown = true;
-            dtpAlarmTime.Size = new Size(220, 23);
-            dtpAlarmTime.TabIndex = 25;
+            dtpAlarmTime.Size = new Size(100, 23);
+            dtpAlarmTime.TabIndex = 36;
             // 
             // btnAddAlarm
             // 
@@ -400,6 +423,7 @@ namespace LiveActivityApp
             Controls.Add(btnDeleteAlarm);
             Controls.Add(btnAddAlarm);
             Controls.Add(dtpAlarmTime);
+            Controls.Add(dtpAlarmDate);
             Controls.Add(label6);
             Controls.Add(txtAlarmMessage);
             Controls.Add(label5);
@@ -411,6 +435,7 @@ namespace LiveActivityApp
             Controls.Add(btnAddSchedule);
             Controls.Add(txtScheduleMessage);
             Controls.Add(dtpScheduleTime);
+            Controls.Add(dtpScheduleDate);
             Controls.Add(lvSchedule);
             Controls.Add(lblStatus);
             Controls.Add(btnRefresh);
@@ -437,6 +462,7 @@ namespace LiveActivityApp
         private ColumnHeader columnHeader1;
         private ColumnHeader columnHeader2;
         private ColumnHeader columnHeader3;
+        private DateTimePicker dtpScheduleDate;
         private DateTimePicker dtpScheduleTime;
         private TextBox txtScheduleMessage;
         private Button btnAddSchedule;
@@ -450,6 +476,7 @@ namespace LiveActivityApp
         private Label label5;
         private TextBox txtAlarmMessage;
         private Label label6;
+        private DateTimePicker dtpAlarmDate;
         private DateTimePicker dtpAlarmTime;
         private Button btnAddAlarm;
         private Button btnDeleteAlarm;
